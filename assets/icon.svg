@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Full app icon (Android PNG + iOS + favicon): the 2048 beige background with a golden
+     REGULAR hexagon "610".
+
+     The hexagon is a TRUE regular (equilateral) pointy-top hexagon: all six vertices lie
+     on a circle of radius r=44 centred at (54,54), one every 60°. So the top/bottom tips
+     and the four side corners are all equidistant from the centre — a clean regular
+     hexagon (unlike the old shape, which was stretched to fill a square, putting the side
+     corners too far out).
+       vertices = (54 + r·cos θ, 54 − r·sin θ) for θ = 90°,150°,210°,270°,330°,30°
+       = 54,10  15.89,32  15.89,76  54,98  92.11,76  92.11,32
+     The "610" text is vertically centred on the middle (y=54) via dy=.35em (robust across
+     renderers, unlike dominant-baseline which tends to sit slightly high). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d24a"/>
+      <stop offset="1" stop-color="#edc22e"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="#faf8ef"/>
+  <!-- Grey backing hexagon, ~10% larger (r≈48.4), same centre/orientation — mirrors the
+       game-screen board backing (#bbada0) around each tile. -->
+  <polygon points="54,5.6 12.08,29.8 12.08,78.2 54,102.4 95.92,78.2 95.92,29.8"
+           fill="#bbada0" stroke-linejoin="round"/>
+  <!-- Gold "610" tile on top (r=44). -->
+  <polygon points="54,10 15.89,32 15.89,76 54,98 92.11,76 92.11,32"
+           fill="url(#gold)" stroke="#e0b420" stroke-width="2"
+           stroke-linejoin="round"/>
+  <text x="54" y="54" dy=".35em" font-family="Helvetica, Arial, sans-serif"
+        font-size="30" font-weight="bold" fill="#5b4a20"
+        text-anchor="middle">610</text>
+</svg>

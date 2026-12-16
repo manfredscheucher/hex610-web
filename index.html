@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'">
+  <script>
+  (() => { // GitHub Pages: all apps share one origin, so hex610 keeps its localStorage keys under "hex610/".
+    const P = "hex610/", S = Storage.prototype;
+    let ls; try { ls = window.localStorage; } catch (_) { return; }
+    const get = S.getItem, set = S.setItem, rem = S.removeItem, key = S.key, clear = S.clear;
+    S.getItem = function (k) { return get.call(this, this === ls ? P + k : k); };
+    S.setItem = function (k, v) { return set.call(this, this === ls ? P + k : k, v); };
+    S.removeItem = function (k) { return rem.call(this, this === ls ? P + k : k); };
+    S.clear = function () {
+      if (this !== ls) return clear.call(this);
+      for (let i = this.length - 1; i >= 0; i--) { const k = key.call(this, i); if (k && k.startsWith(P)) rem.call(this, k); }
+    };
+  })();
+  </script>
+  <meta charset="utf-8">
+  <title>hex610</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="title-spacer title-spacer-top" hidden></div>
+    <header class="heading">
+      <h1 class="title">
+        <span class="title-row">
+          <img class="title-logo" src="assets/icon.svg" alt="" aria-hidden="true">
+          <span class="title-tile">hex610</span>
+          <span class="title-medal" data-header-achievement hidden></span>
+          <button class="lang-button" type="button" aria-haspopup="true" data-i18n-attr="aria-label:lang.title">
+            <span class="lang-flag">🇬🇧</span>
+          </button>
+        </span>
+      </h1>
+      <div class="scores" hidden>
+        <div class="sub-line"></div>
+        <div class="score-boxes">
+          <div class="score-box-row">
+            <div class="score-box sb-score"><span data-i18n="game.score">Score</span><div class="score-value">0</div></div>
+            <div class="score-box sb-srecord"><span data-i18n="game.bestScore">Best score</span><div class="score-value srecord-value">0</div></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="game-action-button menu-action-button" data-action="menu" data-i18n="game.menu">Menu</button>
+          <button class="game-action-button restart-action-button" data-action="restart" data-i18n="game.restart">Restart</button>
+          <button class="undo-button" data-i18n="game.undo" disabled>Undo</button>
+        </div>
+      </div>
+    </header>
+    <div class="title-spacer title-spacer-bottom" hidden></div>
+    <section class="modern-start">
+      <div class="start-spacer"></div>
+      <div class="pick-group">
+        <h2 class="pick-head" data-i18n="start.numbers">Numbers</h2>
+        <div class="tile-row mode-row">
+          <button class="pick-tile mode-tile" data-value="fibonacci">
+            <span class="pick-label">Fibonacci</span>
+            <span class="pick-seq"></span>
+          </button>
+          <button class="pick-tile mode-tile" data-value="powers-of-two">
+            <span class="pick-label">Powers</span>
+            <span class="pick-seq"></span>
+          </button>
+        </div>
+      </div>
+      <div class="pick-group">
+        <h2 class="pick-head grid-group-head" data-i18n="start.board">Board</h2>
+        <div class="tile-row grid-row">
+          <button class="pick-tile grid-tile" data-value="h2" data-shape="hex">
+            <div class="grid-icon">
+              <div class="grid-container"></div>
+              <div class="tile-container"></div>
+            </div>
+          </button>
+          <button class="pick-tile grid-tile" data-value="s3" data-shape="square">
+            <div class="grid-icon">
+              <div class="grid-container"></div>
+              <div class="tile-container"></div>
+            </div>
+          </button>
+          <button class="pick-tile grid-tile" data-value="t3" data-shape="triangle">
+            <div class="grid-icon">
+              <div class="grid-container"></div>
+              <div class="tile-container"></div>
+            </div>
+          </button>
+          <button class="pick-tile grid-tile grid-tile-octagon" data-value="o3" data-shape="octagon">
+            <div class="grid-icon">
+              <div class="grid-container"></div>
+              <div class="tile-container"></div>
+            </div>
+          </button>
+        </div>
+        <div class="grid-actions">
+          <button class="more-grids-button link-button" data-i18n="start.moreBoards" hidden>More boards…</button>
+        </div>
+      </div>
+      <div class="pick-group clock-group">
+        <h2 class="pick-head" data-i18n="start.clock">Clock</h2>
+        <div class="tile-row clock-row">
+          <button class="pick-tile clock-tile" data-value="relaxed">
+            <span class="pick-icon"></span>
+            <span class="pick-label"></span>
+          </button>
+          <button class="pick-tile clock-tile" data-value="fast">
+            <span class="pick-icon"></span>
+            <span class="pick-label"></span>
+          </button>
+          <button class="pick-tile clock-tile" data-value="bullet">
+            <span class="pick-icon"></span>
+            <span class="pick-label"></span>
+          </button>
+          <button class="pick-tile clock-tile" data-value="ultra">
+            <span class="pick-icon"></span>
+            <span class="pick-label"></span>
+          </button>
+        </div>
+      </div>
+      <div class="start-stats">
+        <div class="stat-pills">
+          <button class="pill pill-achievement"><span class="pill-label" data-i18n="start.achievement">Achievement</span><span class="pill-value" data-achievement>–</span></button>
+          <button class="pill"><span class="pill-label" data-i18n="start.bestScore">Best score</span><span class="pill-value" data-scorerecord>–</span></button>
+        </div>
+      </div>
+      <div class="start-spacer"></div>
+      <div class="start-actions">
+        <button class="start-button modern-start-button new-game-button"><span class="sb-line" data-i18n="start.newGame">New Game</span></button>
+        <button class="continue-button" data-i18n="start.continueLast" disabled>Continue last game</button>
+      </div>
+      <div class="start-spacer"></div>
+      <div class="start-links">
+        <button class="help-open-button link-button" data-i18n="start.help">Help</button>
+        <button class="overview-button link-button" data-i18n="start.highscores">Highscores</button>
+        <button class="achievements-button link-button" data-i18n="start.achievements">Achievements</button>
+        <button class="info-button link-button" data-i18n="start.about">About</button>
+      </div>
+    </section>
+    <div hidden>
+      <select id="opt-grid"></select>
+      <select id="opt-merge"></select>
+      <select id="opt-clock"></select>
+    </div>
+    <section class="language-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="lang.chooseTitle">Choose a language</h2>
+      </div>
+      <div class="language-body sub-body"></div>
+    </section>
+    <section class="help-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="help.title">How to play</h2>
+      </div>
+      <div class="help-body sub-body"></div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="next" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="help-modes-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="help.modes.title">Two merge modes</h2>
+      </div>
+      <div class="help-modes-body sub-body"></div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back2" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="overview-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="highscores.title">Highscores</h2>
+      </div>
+      <div class="overview-content sub-body">
+        <div class="overview-clock-toggle" role="tablist"></div>
+        <div class="overview-table" role="grid"></div>
+      </div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="achievements-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="achievements.title">Achievements</h2>
+      </div>
+      <div class="achievements-content sub-body">
+        <div class="achievements-summary"></div>
+        <div class="achievements-list"></div>
+      </div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="info-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="about.title">About hex610</h2>
+      </div>
+      <div class="info-content sub-body">
+        <p data-i18n="about.intro" data-i18n-html></p>
+        <ul class="info-ways">
+          <li><strong data-i18n="about.newMode">New merge mode.</strong> <span data-i18n="about.newMode.desc" data-i18n-html></span></li>
+          <li><strong data-i18n="about.newBoards">New boards.</strong> <span data-i18n="about.newBoards.desc" data-i18n-html></span></li>
+          <li><strong data-i18n="about.deterministic">Deterministic play.</strong> <span data-i18n="about.deterministic.desc" data-i18n-html></span></li>
+          <li><strong data-i18n="about.clockModes">Clock modes.</strong> <span data-i18n="about.clockModes.desc" data-i18n-html></span></li>
+        </ul>
+      </div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="next" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="info-details-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="details.title">Details</h2>
+      </div>
+      <div class="info-details-content sub-body">
+        <p class="license-note"><strong data-i18n="details.license">License.</strong> <span data-i18n="details.license.desc">hex610 is a generalization of 2048 (hexagonal/triangular boards, Fibonacci mode). Its core slide-and-merge mechanic derives from 2048 by Gabriele Cirulli. The original game, 2048, is free and open-source software under the MIT License.</span></p>
+        <ul class="info-ways license-links">
+          <li><button class="license-open-button link-button" type="button" data-i18n="details.viewLicense">View 2048 license (MIT)</button></li>
+          <li><a class="ext-link" href="https://github.com/gabrielecirulli/2048" target="_blank" rel="noopener" data-i18n="details.viewSource">View 2048 source (GitHub)</a></li>
+        </ul>
+        <p class="privacy-note"><strong data-i18n="details.privacy">Privacy.</strong> <span data-i18n="details.privacy.desc">hex610 only processes game data (scores and records), exclusively on your device — no data leaves the device; nothing is transmitted or shared.</span><span class="privacy-web" hidden> <span data-i18n="details.privacy.web">The web version is hosted on GitHub Pages. GitHub logs the IP addresses of visitors; I can't see them. Your game data stays in your browser's local storage.</span></span></p>
+        <p class="history-note"><strong data-i18n="details.versionHistory">Version history.</strong> <span data-i18n="details.versionHistory.desc">See what changed in each release.</span></p>
+        <ul class="info-ways history-links">
+          <li><button class="history-open-button link-button" type="button" data-i18n="details.viewVersionHistory">View version history</button></li>
+        </ul>
+        <p class="feedback-note"><span class="feedback-note-text"></span></p>
+        <ul class="info-ways feedback-links"></ul>
+      </div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back2" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="license-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="license.title">2048 license (MIT)</h2>
+      </div>
+      <pre class="license-text sub-body"></pre>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="history-screen sub-screen" hidden>
+      <div class="sub-head">
+        <h2 data-i18n="changelog.historyTitle">Version history</h2>
+      </div>
+      <div class="history-body sub-body"></div>
+      <div class="sub-foot">
+        <button class="nav-next-button" type="button" data-nav="back" data-i18n="nav.next">Next</button>
+      </div>
+    </section>
+    <section class="game-screen" hidden>
+      <div class="above-game">
+        <div class="stats-row">
+          <div class="stat"><span class="stat-label" data-i18n="game.time">Time</span><span class="time-value"><span class="time-text">0:00</span></span></div>
+          <div class="stat stat-actions"><span class="stat-label" data-i18n="game.actions">Actions</span><span class="actions-value">0</span></div>
+        </div>
+      </div>
+      <div class="game-spacer"></div>
+      <div class="game-container">
+        <div class="game-message">
+          <p></p>
+          <div class="lower">
+            <button class="keep-playing-button" data-i18n="game.keepGoing">Keep going</button>
+            <button class="msg-undo-button" data-i18n="game.undo">Undo</button>
+            <button class="retry-button" data-i18n="game.tryAgain">Try again</button>
+          </div>
+        </div>
+        <div class="grid-container"></div>
+        <div class="tile-container"></div>
+      </div>
+      <div class="below-game">
+        <p class="goal-line"></p>
+      </div>
+      <div class="below-goal-spacer" aria-hidden="true"></div>
+    </section>
+    <div class="dialog-overlay" hidden>
+      <div class="dialog">
+        <h3 class="dialog-title" hidden></h3>
+        <div class="dialog-text"></div>
+        <div class="dialog-buttons">
+          <button class="dialog-cancel">Cancel</button>
+          <button class="dialog-extra" hidden></button>
+          <button class="dialog-confirm">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
